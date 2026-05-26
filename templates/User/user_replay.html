@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopeZone | Complaint Replies</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#f8fafc,#e2e8f0);
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(12px);
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:#2563eb;
+}
+
+.logo span{
+    color:#f97316;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    text-decoration:none;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* CONTAINER */
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    background:#fff;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.10);
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    margin-bottom:8px;
+    font-size:28px;
+    font-weight:800;
+    color:#0f172a;
+}
+
+.title span{
+    color:#2563eb;
+}
+
+/* HUMOR LINE */
+.subtext{
+    text-align:center;
+    font-size:13px;
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+th{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #e2e8f0;
+    color:#334155;
+}
+
+tr:hover{
+    background:#f8fbff;
+}
+
+/* REPLY */
+.reply-text{
+    color:#16a34a;
+    font-weight:700;
+}
+
+/* PENDING */
+.pending{
+    display:inline-block;
+    background:#fff7ed;
+    color:#ea580c;
+    padding:7px 14px;
+    border-radius:20px;
+    font-weight:700;
+    font-size:13px;
+}
+
+/* EMPTY */
+.empty{
+    text-align:center;
+    padding:25px;
+    color:#64748b;
+}
+
+/* HUMOR TAG */
+.fun-note{
+    font-size:12px;
+    text-align:center;
+    margin-top:12px;
+    color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Shop<span>Zone</span></div>
+    <a href="/myapp/user_sendcomplaint/" class="back-btn">← Back (send more drama 😄)</a>
+</div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+    <div class="title">
+        <span>ShopZone</span> Complaint Replies
+    </div>
+
+    <div class="subtext">
+        Sometimes we reply fast… sometimes we are “thinking deeply” 🤔
+    </div>
+
+    <table>
+        <tr>
+            <th>Complaint</th>
+            <th>Reply</th>
+            <th>Date</th>
+        </tr>
+
+        {% for i in vi %}
+        <tr>
+            <td>{{ i.complaint }}</td>
+
+            <td>
+                {% if i.reply %}
+                    <span class="reply-text">{{ i.reply }}</span>
+                {% else %}
+                    <span class="pending">Pending ⏳</span>
+                {% endif %}
+            </td>
+
+            <td>{{ i.date }}</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="3" class="empty">
+                No complaints yet… either everything is perfect or nobody complained 😄
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="fun-note">
+        We read every complaint… even the emotional ones 😭💬
+    </div>
+
+</div>
+
+</body>
+</html>

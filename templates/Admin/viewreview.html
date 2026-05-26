@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopZone | Reviews</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#f8fafc,#e2e8f0);
+    color:#0f172a;
+}
+
+/* NAVBAR */
+.navbar{
+    position:sticky;
+    top:0;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(12px);
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:#2563eb;
+}
+
+.logo span{
+    color:#f97316;
+}
+
+.nav-title{
+    font-size:14px;
+    font-weight:700;
+    color:#64748b;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    text-decoration:none;
+    background:white;
+    border:1px solid #cbd5e1;
+    color:#2563eb;
+    padding:10px 16px;
+    border-radius:12px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#eff6ff;
+    transform:translateY(-2px);
+}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    background:white;
+    border-radius:24px;
+    padding:30px;
+    box-shadow:0 18px 40px rgba(15,23,42,0.08);
+}
+
+/* TITLE */
+.title{
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.title span{
+    color:#2563eb;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:14px;
+    font-size:14px;
+}
+
+td{
+    padding:14px;
+    text-align:center;
+    border-bottom:1px solid #e2e8f0;
+    font-size:14px;
+    color:#334155;
+}
+
+tr:hover{
+    background:#f8fbff;
+}
+
+/* PRODUCT ID */
+.pid{
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:10px;
+    background:#eff6ff;
+    color:#2563eb;
+    font-weight:700;
+    font-size:12px;
+}
+
+/* USER */
+.user{
+    font-weight:800;
+    color:#0f172a;
+}
+
+/* REVIEW TEXT */
+.review{
+    color:#475569;
+    font-weight:600;
+}
+
+/* STARS */
+.stars{
+    font-size:16px;
+    color:#f59e0b;
+}
+
+/* EMPTY */
+.empty{
+    text-align:center;
+    padding:30px;
+    color:#64748b;
+    font-weight:600;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .navbar{
+        padding:15px 20px;
+    }
+
+    .container{
+        margin:20px;
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <button class="back-btn" onclick="history.back()">⬅ Back</button>
+
+    <div class="logo">Shop<span>Zone</span></div>
+
+    <div class="nav-title">⭐ Customer Reviews Panel</div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <div class="title">Customer <span>Reviews ⭐</span></div>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>User</th>
+            <th>Review</th>
+            <th>Rating</th>
+        </tr>
+
+        {% for i in r %}
+        <tr>
+
+            <td>
+                <span class="pid">#{{ i.Product_id.product_id }}</span>
+            </td>
+
+            <td class="user">{{ i.uid.name|upper }}</td>
+
+            <td class="review">{{ i.review }}</td>
+
+            <td class="stars">
+                {% for j in "12345" %}
+                    {% if forloop.counter <= i.rating %}
+                        ★
+                    {% else %}
+                        ☆
+                    {% endif %}
+                {% endfor %}
+            </td>
+
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="4" class="empty">No reviews available</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

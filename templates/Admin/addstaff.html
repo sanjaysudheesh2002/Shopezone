@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopZone | Add Staff</title>
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fafc, #eef2f7);
+    color: #0f172a;
+}
+
+/* NAVBAR */
+.navbar{
+    width: 100%;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo{
+    font-size: 30px;
+    font-weight: 800;
+    color: #2563eb;
+}
+.logo span{
+    color: #f97316;
+}
+
+.nav-right{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tag{
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.back-btn{
+    padding: 9px 14px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    color: #2563eb;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.back-btn:hover{
+    background: #eff6ff;
+}
+
+/* MAIN */
+.main{
+    max-width: 1100px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+/* HERO */
+.hero{
+    margin-bottom: 28px;
+}
+
+.hero-badge{
+    display: inline-block;
+    background: #fff7ed;
+    color: #ea580c;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.hero h1{
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.hero h1 span{
+    color: #2563eb;
+}
+
+.hero p{
+    max-width: 750px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* ALERT MESSAGES */
+.alert{
+    max-width: 780px;
+    margin-bottom: 20px;
+}
+
+.alert-box{
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg,#ef4444,#dc2626);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* FORM */
+.form-box{
+    max-width: 780px;
+    background: rgba(255,255,255,0.96);
+    padding: 36px;
+    border-radius: 24px;
+    box-shadow: 0 18px 45px rgba(15,23,42,0.08);
+}
+
+.form-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.input-group{
+    display: flex;
+    flex-direction: column;
+}
+
+label{
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+input{
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus{
+    border-color: #2563eb;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.10);
+}
+
+.full{
+    grid-column: span 2;
+}
+
+/* RADIO */
+.radio-box{
+    display: flex;
+    gap: 12px;
+}
+
+.radio{
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 10px 14px;
+    border-radius: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 600;
+}
+
+/* BUTTON */
+.btn{
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(16,185,129,0.25);
+}
+
+/* MOBILE */
+@media(max-width:700px){
+    .form-grid{
+        grid-template-columns: 1fr;
+    }
+    .full{
+        grid-column: span 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Shop<span>Zone</span></div>
+
+    <div class="nav-right">
+        <div class="tag">Staff Onboarding 👨‍💼</div>
+        <a href="/myapp/manage_staff/" class="back-btn">⬅ Back</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="hero">
+        <div class="hero-badge">Build your team fast ⚡</div>
+        <h1>Add New <span>Staff Member</span></h1>
+        <p>Create staff login, assign roles, and grow your ShopZone team efficiently.</p>
+    </div>
+
+    <!-- 🔥 MESSAGES FIXED HERE -->
+    {% if messages %}
+    <div class="alert">
+        {% for message in messages %}
+        <div class="alert-box">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form action="/myapp/addstaff_post/" method="post" enctype="multipart/form-data" class="form-box">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Name 👤</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Place 📍</label>
+                <input type="text" name="place" required>
+            </div>
+
+            <div class="input-group">
+                <label>Post 💼</label>
+                <input type="text" name="post" required>
+            </div>
+
+            <div class="input-group">
+                <label>Photo 🖼</label>
+                <input type="file" name="photo" required>
+            </div>
+
+            <div class="input-group full">
+                <label>Email 📧</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="input-group full">
+                <label>Phone 📞</label>
+                <input type="tel" name="phone" required>
+            </div>
+
+            <div class="input-group full">
+                <label>Gender ⚧</label>
+                <div class="radio-box">
+                    <label class="radio"><input type="radio" name="gender" value="Male"> Male</label>
+                    <label class="radio"><input type="radio" name="gender" value="Female"> Female</label>
+                </div>
+            </div>
+
+            <div class="input-group full">
+                <label>Username 🔐</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div class="input-group full">
+                <label>Password 🔑</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <div class="input-group full">
+                <button type="submit" class="btn">ADD STAFF 🚀</button>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>

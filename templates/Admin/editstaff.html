@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Staff</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8fafc, #eef2f7);
+            color: #1e293b;
+        }
+
+        .navbar{
+            width: 100%;
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 50px;
+            border-bottom: 1px solid rgba(226,232,240,0.7);
+        }
+
+        .logo{
+            font-size: 30px;
+            font-weight: 800;
+            color: #2563eb;
+            letter-spacing: 0.3px;
+        }
+
+        .logo span{
+            color: #f97316;
+        }
+
+        .nav-right{
+            font-size: 14px;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .main{
+            max-width: 1150px;
+            margin: auto;
+            padding: 50px 20px;
+        }
+
+        .hero{
+            margin-bottom: 28px;
+        }
+
+        .fun-line{
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+        }
+
+        .hero h1{
+            font-size: 40px;
+            margin-bottom: 12px;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span{
+            color: #2563eb;
+        }
+
+        .hero p{
+            max-width: 760px;
+            font-size: 16px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .form-box{
+            max-width: 760px;
+            background: rgba(255,255,255,0.95);
+            border: 1px solid #e2e8f0;
+            border-radius: 26px;
+            padding: 34px;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        .form-title{
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .form-subtitle{
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        .form-grid{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 20px;
+        }
+
+        .input-group{
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label{
+            font-size: 14px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        .input-group input{
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 14px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            outline: none;
+            transition: all 0.25s ease;
+            font-size: 14px;
+            color: #0f172a;
+        }
+
+        .input-group input::placeholder{
+            color: #94a3b8;
+        }
+
+        .input-group input:focus{
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+        }
+
+        .full-width{
+            grid-column: span 2;
+        }
+
+        .photo-preview{
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 16px;
+            margin-bottom: 12px;
+        }
+
+        .photo-preview img{
+            width: 95px;
+            height: 95px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 3px solid #dbeafe;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14);
+        }
+
+        .photo-text{
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .photo-text strong{
+            font-size: 14px;
+            color: #0f172a;
+        }
+
+        .photo-text span{
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .radio-group{
+            display: flex;
+            gap: 16px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 11px 15px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            transition: 0.25s ease;
+        }
+
+        .radio-option:hover{
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+
+        .radio-option input{
+            width: auto;
+            margin: 0;
+            accent-color: #2563eb;
+        }
+
+        .btn{
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.20);
+        }
+
+        .btn:hover{
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            box-shadow: 0 16px 30px rgba(37, 99, 235, 0.26);
+        }
+
+        .btn:active{
+            transform: translateY(0);
+        }
+
+        .note{
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        @media(max-width: 900px){
+            .navbar{
+                padding: 16px 24px;
+            }
+
+            .hero h1{
+                font-size: 32px;
+            }
+        }
+
+        @media(max-width: 700px){
+            .form-grid{
+                grid-template-columns: 1fr;
+            }
+
+            .full-width{
+                grid-column: span 1;
+            }
+
+            .form-box{
+                padding: 24px;
+            }
+
+            .photo-preview{
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media(max-width: 500px){
+            .navbar{
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+                padding: 15px 18px;
+            }
+
+            .logo{
+                font-size: 24px;
+            }
+
+            .nav-right{
+                font-size: 13px;
+            }
+
+            .hero h1{
+                font-size: 27px;
+            }
+
+            .hero p{
+                font-size: 14px;
+            }
+
+            .radio-group{
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">Shop<span>Zone</span></div>
+        <div class="nav-right">Update staff details smoothly ✏️</div>
+    </div>
+
+    <div class="main">
+        <div class="hero">
+            <div class="fun-line">Quick edits keep your team data clean 📋</div>
+            <h1>Edit <span>staff details</span></h1>
+            <p>Update staff information, change photo if needed, and keep employee details accurate from one clean admin form.</p>
+        </div>
+
+        <form action="/myapp/editstaff_post/" method="post" enctype="multipart/form-data" class="form-box">
+            {% csrf_token %}
+            <input type="hidden" name="id" value="{{ staff.id }}">
+
+            <div class="form-title">Staff Update Form</div>
+            <div class="form-subtitle">Edit the existing details below and save the changes.</div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Name</label>
+                    <input type="text" name="name" value="{{ staff.name }}" placeholder="Enter full name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Place</label>
+                    <input type="text" name="place" value="{{ staff.place }}" placeholder="Enter place" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Post</label>
+                    <input type="text" name="post" value="{{ staff.post }}" placeholder="Enter post" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" value="{{ staff.email }}" placeholder="Enter email address" required>
+                </div>
+
+                <div class="input-group full-width">
+                    <label>Phone</label>
+                    <input
+                        type="tel"
+                        name="phone"
+                        value="{{ staff.phone }}"
+                        pattern="[6-9][0-9]{9}"
+                        maxlength="10"
+                        placeholder="Enter valid 10-digit phone number"
+                        required>
+                </div>
+
+                <div class="input-group full-width">
+                    <label>Current Photo</label>
+                    <div class="photo-preview">
+                        <img src="{{ staff.photo.url }}" alt="Staff Photo">
+                        <div class="photo-text">
+                            <strong>Current staff image</strong>
+                            <span>You can upload a new image below. Leave it empty if you do not want to change the current photo.</span>
+                        </div>
+                    </div>
+                    <input type="file" name="photo">
+                    <div class="note">Uploading a new image will replace the current one.</div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="Male" {% if staff.gender == "Male" %}checked{% endif %} required>
+                            <span>Male</span>
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="Female" {% if staff.gender == "Female" %}checked{% endif %} required>
+                            <span>Female</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <button type="submit" class="btn">UPDATE STAFF</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

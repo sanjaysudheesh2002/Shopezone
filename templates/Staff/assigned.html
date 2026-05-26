@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopZone | Assigned Orders</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#fdfbfb,#ebedee);
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(12px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:800;
+    color:#2563eb;
+}
+
+.logo span{
+    color:#f97316;
+}
+
+.back-btn{
+    text-decoration:none;
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    color:white;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(37,99,235,0.3);
+}
+
+/* PAGE WRAP */
+.container{
+    padding:40px 60px;
+}
+
+/* TITLE */
+.title{
+    font-size:32px;
+    font-weight:800;
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+/* TABLE BOX */
+.table-box{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:linear-gradient(90deg,#2563eb,#1e40af);
+    color:white;
+}
+
+th{
+    padding:16px;
+    text-align:left;
+    font-size:14px;
+    letter-spacing:0.5px;
+}
+
+td{
+    padding:16px;
+    border-bottom:1px solid #e2e8f0;
+    color:#334155;
+    font-size:15px;
+}
+
+tr:hover{
+    background:#f1f5ff;
+}
+
+/* IMAGE */
+img{
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:14px;
+    border:2px solid #e2e8f0;
+}
+
+/* USER NAME STYLE */
+.user{
+    font-weight:700;
+    color:#1e293b;
+}
+
+/* AMOUNT */
+.amount{
+    font-weight:800;
+    color:#16a34a;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .container{
+        padding:20px;
+    }
+
+    .navbar{
+        padding:15px 20px;
+    }
+
+    table{
+        min-width:700px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Shop<span>Zone</span></div>
+    <a href="/myapp/staff_home/" class="back-btn">← Back</a>
+</div>
+
+<div class="container">
+
+    <div class="title">Assigned Orders</div>
+    <div class="subtitle">Here you can see all user orders assigned to staff.</div>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>User Name</th>
+                    <th>Product Image</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in assign %}
+                <tr>
+                    <td class="user">{{ i.order_detail.order.uid.name }}</td>
+
+                    <td>
+                        <img src="{{ i.order_detail.product.image.url }}">
+                    </td>
+
+                    <td>{{ i.order_detail.quantity }}</td>
+
+                    <td class="amount">₹{{ i.order_detail.order.amount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

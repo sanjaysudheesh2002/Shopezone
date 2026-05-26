@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopeZone | Complaint</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#f8fafc,#e2e8f0);
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    padding:18px 50px;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(12px);
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:800;
+    color:#2563eb;
+}
+
+.logo span{
+    color:#f97316;
+}
+
+.back-btn{
+    text-decoration:none;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:10px 20px;
+    border-radius:30px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* MAIN */
+.main{
+    min-height:calc(100vh - 80px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+.container{
+    width:100%;
+    max-width:520px;
+    background:#fff;
+    padding:35px;
+    border-radius:24px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.10);
+}
+
+/* HEADER */
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:15px;
+}
+
+.title h2{
+    font-size:26px;
+    color:#0f172a;
+}
+
+.title h2 span{
+    color:#2563eb;
+}
+
+.title p{
+    margin-top:5px;
+    color:#64748b;
+    font-size:14px;
+}
+
+/* VIEW LINK */
+.view-link{
+    text-decoration:none;
+    background:#fff7ed;
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:700;
+    color:#ea580c;
+    transition:0.3s;
+}
+
+.view-link:hover{
+    transform:scale(1.05);
+}
+
+/* MESSAGE */
+.message{
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:18px;
+    text-align:center;
+    font-weight:600;
+    font-size:14px;
+}
+
+.success{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.error{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* FORM */
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:700;
+    color:#334155;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:14px 15px;
+    border-radius:14px;
+    border:1px solid #cbd5e1;
+    outline:none;
+    font-size:15px;
+    background:#f8fafc;
+    transition:0.3s;
+}
+
+.input-group textarea{
+    resize:none;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+    border-color:#2563eb;
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.15);
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:#fff;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+/* HUMOR NOTE */
+.humor{
+    margin-top:12px;
+    font-size:12px;
+    color:#64748b;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Shop<span>Zone</span></div>
+    <a href="/myapp/user_home/" class="back-btn">← Back (don’t break anything 😄)</a>
+</nav>
+
+<!-- MAIN -->
+<section class="main">
+    <div class="container">
+
+        <div class="card-header">
+            <div class="title">
+                <h2>Send <span>Complaint</span></h2>
+                <p>Tell us what went wrong… we promise we won’t blame the product (maybe 😏)</p>
+            </div>
+
+            <a href="/myapp/user_replay/" class="view-link">
+                View Replies 💬
+            </a>
+        </div>
+
+        {% if messages %}
+            {% for m in messages %}
+                <div class="message {% if m.tags == 'success' %}success{% else %}error{% endif %}">
+                    {{ m }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form action="/myapp/user_sendcomplaint_post/" method="post">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>Product ID</label>
+                <input type="text" name="product_id" placeholder="Example: PRD1001" required>
+            </div>
+
+            <div class="input-group">
+                <label>Complaint</label>
+                <textarea name="complaint" rows="5" placeholder="Explain your pain here... we listen 😄" required></textarea>
+            </div>
+
+            <button type="submit" class="btn">Submit Complaint 🚀</button>
+
+            <div class="humor">
+                We read every complaint… even the “I clicked wrong button” ones 😭
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+</body>
+</html>

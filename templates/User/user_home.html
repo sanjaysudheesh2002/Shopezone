@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopeZone | User Home</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#fdfbfb,#ebedee);
+    color:#1e293b;
+}
+
+.navbar{
+    width:100%;
+    background:rgba(255,255,255,0.88);
+    backdrop-filter:blur(12px);
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:#2563eb;
+}
+.logo span{ color:#f97316; }
+
+.nav-right{
+    font-size:15px;
+    color:#475569;
+    font-weight:600;
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:40px;
+    padding:60px 70px 40px;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    flex:1;
+    min-width:300px;
+}
+
+.fun-line{
+    display:inline-block;
+    background:#fff7ed;
+    color:#ea580c;
+    padding:10px 16px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+/* Professional + slight humor tone */
+.hero-text h1{
+    font-size:52px;
+    line-height:1.15;
+    color:#0f172a;
+    margin-bottom:18px;
+}
+
+.hero-text h1 span{
+    color:#2563eb;
+}
+
+.hero-text p{
+    font-size:18px;
+    line-height:1.7;
+    color:#475569;
+    max-width:620px;
+    margin-bottom:28px;
+}
+
+.hero-actions a{
+    text-decoration:none;
+    padding:14px 22px;
+    border-radius:12px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.primary-btn{
+    background:#2563eb;
+    color:white;
+}
+.primary-btn:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+.secondary-btn{
+    background:white;
+    color:#2563eb;
+    border:1px solid #bfdbfe;
+}
+.secondary-btn:hover{
+    background:#eff6ff;
+    transform:translateY(-2px);
+}
+
+/* CARD */
+.hero-card{
+    width:340px;
+    min-height:360px;
+    background:linear-gradient(160deg,#2563eb,#1e40af);
+    border-radius:28px;
+    padding:28px;
+    color:white;
+    box-shadow:0 20px 45px rgba(37,99,235,0.28);
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-card h3{
+    font-size:24px;
+    margin-bottom:12px;
+}
+
+.hero-card p{
+    font-size:15px;
+    line-height:1.7;
+    opacity:0.95;
+}
+
+.badge{
+    margin-top:18px;
+    display:inline-block;
+    background:rgba(255,255,255,0.18);
+    padding:10px 14px;
+    border-radius:12px;
+    font-weight:700;
+}
+
+/* SECTION */
+.section{
+    padding:20px 70px 60px;
+}
+
+.section-title{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.section-subtitle{
+    color:#64748b;
+    margin-bottom:28px;
+}
+
+/* CARDS */
+.menu-links{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+}
+
+.menu-links a{
+    text-decoration:none;
+    background:white;
+    padding:24px;
+    border-radius:20px;
+    border:1px solid #e2e8f0;
+    box-shadow:0 10px 25px rgba(0,0,0,0.06);
+    transition:0.3s;
+}
+
+.menu-links a:hover{
+    transform:translateY(-6px);
+}
+
+.card-emoji{
+    font-size:28px;
+    display:block;
+    margin-bottom:10px;
+}
+
+.card-title{
+    font-size:20px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.card-text{
+    font-size:14px;
+    color:#64748b;
+    line-height:1.6;
+}
+
+/* HUMOR NOTE STYLE */
+.humor-note{
+    margin-top:6px;
+    font-size:13px;
+    color:#94a3b8;
+    font-style:italic;
+}
+
+/* LOGOUT */
+.logout button{
+    width:100%;
+    margin-top:30px;
+    padding:16px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+    color:white;
+    font-size:17px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.logout button:hover{
+    transform:translateY(-2px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">Shop<span>Zone</span></div>
+    <div class="nav-right">
+        Welcome back, {{username|upper}} 😎 — your cart is waiting (probably full)
+    </div>
+</div>
+
+<div class="hero">
+
+    <div class="hero-text">
+        <div class="fun-line">
+            Your cart may be empty… but your wishlist is definitely not behaving 🛒
+        </div>
+
+        <h1>
+            Manage your <span>shopping world</span> without confusion
+        </h1>
+
+        <p>
+            Everything you need is in one place — products, orders, chat, and account settings.
+            We keep it simple so you can focus on the important decisions… like “Do I really need this?” 😄
+        </p>
+
+        <div class="hero-actions">
+            <a href="/myapp/user_viewproduct/" class="primary-btn">Start Shopping</a>
+            <a href="/myapp/user_vieworder/" class="secondary-btn">Track Orders</a>
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <h3>Today’s status</h3>
+        <p>
+            You are officially in “scrolling mode”.  
+            No judgment — we’ve all been there.
+        </p>
+        <div class="badge">Shopping responsibly… mostly 😄</div>
+    </div>
+
+</div>
+
+<div class="section">
+
+    <h2 class="section-title">Your Dashboard</h2>
+    <p class="section-subtitle">
+        Everything important is one click away. No digging. No stress.
+    </p>
+
+    <div class="menu-links">
+
+        <a href="/myapp/user_changepassword/">
+            <span class="card-emoji">🔐</span>
+            <div class="card-title">Change Password</div>
+            <div class="card-text">
+                Keep your account secure — because forgetting passwords is a global sport.
+            </div>
+        </a>
+
+        <a href="/myapp/user_viewproduct/">
+            <span class="card-emoji">🛒</span>
+            <div class="card-title">Browse Products</div>
+            <div class="card-text">
+                Explore items. Add to cart. Remove. Add again. Classic cycle.
+            </div>
+        </a>
+
+        <a href="/myapp/user_vieworder/">
+            <span class="card-emoji">📦</span>
+            <div class="card-title">Track Orders</div>
+            <div class="card-text">
+                See where your package is… emotionally and physically.
+            </div>
+        </a>
+
+        {% comment %} <a href="/myapp/user_chat/">
+            <span class="card-emoji">💬</span>
+            <div class="card-title">Chat Support</div>
+            <div class="card-text">
+                Talk to staff before you start talking to your cart out loud.
+            </div>
+        </a> {% endcomment %}
+
+        <a href="/myapp/user_sendcomplaint/">
+            <span class="card-emoji">📝</span>
+            <div class="card-title">Complaints</div>
+            <div class="card-text">
+                Tell us what went wrong — we promise to read it (with coffee ☕).
+            </div>
+        </a>
+
+        <a href="/myapp/user_review_view/">
+            <span class="card-emoji">⭐</span>
+            <div class="card-title">Reviews</div>
+            <div class="card-text">
+                Rate products honestly… or emotionally after midnight shopping.
+            </div>
+        </a>
+
+    </div>
+
+    <form action="/myapp/logout/" method="post" class="logout">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</div>
+
+</body>
+</html>

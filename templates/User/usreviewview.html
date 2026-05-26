@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopeZone | My Reviews</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#fdfbfb,#ebedee);
+    color:#1e293b;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(12px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:#2563eb;
+}
+
+.logo span{
+    color:#f97316;
+}
+
+.back-btn{
+    text-decoration:none;
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    color:white;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:700;
+    transition:0.3s;
+    font-size:14px;
+}
+
+.back-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(37,99,235,0.3);
+}
+
+/* PAGE */
+.container{
+    padding:50px 70px;
+}
+
+.page-title{
+    font-size:36px;
+    color:#0f172a;
+    margin-bottom:8px;
+}
+
+.page-subtitle{
+    color:#64748b;
+    margin-bottom:12px;
+    font-size:16px;
+}
+
+/* HUMOR LINE */
+.fun-line{
+    display:inline-block;
+    background:#fff7ed;
+    color:#ea580c;
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:25px;
+}
+
+/* TABLE BOX */
+.table-box{
+    background:rgba(255,255,255,0.92);
+    border-radius:24px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    overflow:hidden;
+    border:1px solid #e2e8f0;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* HEADER FIXED */
+thead{
+    background: linear-gradient(90deg, #2563eb, #1e40af);
+}
+
+th{
+    padding:16px;
+    text-align:left;
+    font-size:14px;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:0.5px;
+    border-bottom:2px solid rgba(255,255,255,0.15);
+}
+
+th:not(:last-child){
+    border-right:1px solid rgba(255,255,255,0.12);
+}
+
+/* BODY */
+td{
+    padding:18px;
+    border-bottom:1px solid #e2e8f0;
+    vertical-align:middle;
+    font-size:15px;
+    color:#334155;
+}
+
+tr{
+    transition:0.2s ease;
+}
+
+tr:hover{
+    background:#f1f5ff;
+    transform:scale(1.002);
+}
+
+.product-img{
+    width:80px;
+    height:80px;
+    border-radius:16px;
+    object-fit:cover;
+    border:3px solid #e0ecff;
+}
+
+.review-text{
+    max-width:380px;
+    line-height:1.6;
+    color:#475569;
+}
+
+.rating{
+    display:inline-block;
+    background:#fff7ed;
+    color:#ea580c;
+    padding:8px 14px;
+    border-radius:999px;
+    font-weight:800;
+}
+
+.empty-box{
+    text-align:center;
+    padding:45px;
+    color:#64748b;
+    font-size:17px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .navbar{
+        padding:16px 20px;
+    }
+
+    .container{
+        padding:35px 20px;
+    }
+
+    .page-title{
+        font-size:28px;
+    }
+
+    .table-box{
+        overflow-x:auto;
+    }
+
+    table{
+        min-width:760px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Shop<span>Zone</span></div>
+
+    <a href="/myapp/user_home/" class="back-btn">
+        ← Back (don’t forget your cart 😏)
+    </a>
+</div>
+
+<div class="container">
+
+    <h1 class="page-title">My Product Reviews ⭐</h1>
+
+    <div class="fun-line">
+        These are your honest opinions… and sometimes regret purchases 😭
+    </div>
+
+    <p class="page-subtitle">
+        All your product ratings and reviews are listed here.
+    </p>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Product Image</th>
+                    <th>Product Name</th>
+                    <th>Review</th>
+                    <th>Rating</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in re %}
+                <tr>
+                    <td>{{ i.date }}</td>
+
+                    <td>
+                        {% if i.Product_id.image %}
+                            <img src="{{ i.Product_id.image.url }}" class="product-img">
+                        {% else %}
+                            No Image
+                        {% endif %}
+                    </td>
+
+                    <td>{{ i.Product_id.p_name }}</td>
+
+                    <td>
+                        <div class="review-text">
+                            {{ i.review }}
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="rating">⭐ {{ i.rating }}/5</span>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-box">
+                            No reviews found. Start shopping and blame your future self 😄
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

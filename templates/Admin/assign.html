@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopeZone | Assign Order</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#f8fafc,#e2e8f0);
+    color:#1e293b;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 6px 20px rgba(0,0,0,0.06);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:800;
+    color:#2563eb;
+}
+
+.logo span{
+    color:#f97316;
+}
+
+.back-btn{
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:10px;
+    background:white;
+    border:1px solid #cbd5e1;
+    color:#2563eb;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#eff6ff;
+}
+
+/* MAIN */
+.main{
+    max-width:1000px;
+    margin:auto;
+    padding:30px 20px;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.95);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    overflow-x:auto;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:14px;
+}
+
+td{
+    padding:14px;
+    text-align:center;
+    border-bottom:1px solid #e2e8f0;
+    font-size:14px;
+}
+
+tr:hover{
+    background:#f8fbff;
+}
+
+/* IMAGE */
+img{
+    width:65px;
+    height:65px;
+    border-radius:12px;
+    object-fit:cover;
+    border:2px solid #dbeafe;
+}
+
+/* SELECT */
+select{
+    padding:8px 10px;
+    border-radius:8px;
+    border:1px solid #cbd5e1;
+    outline:none;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* BUTTON */
+.assign-btn{
+    padding:9px 16px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(135deg,#2563eb,#f97316);
+    box-shadow:0 6px 14px rgba(37,99,235,0.25);
+    transition:all 0.3s ease;
+}
+
+.assign-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 22px rgba(249,115,22,0.35);
+}
+
+.assign-btn:active{
+    transform:scale(0.95);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .navbar{
+        padding:15px 20px;
+    }
+
+    .main{
+        padding:20px 10px;
+    }
+
+    img{
+        width:50px;
+        height:50px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Shop<span>Zone</span></div>
+    <a href="/myapp/admin_order/" class="back-btn">← Back</a>
+</div>
+
+<div class="main">
+
+    <div class="card">
+
+        <form method="post" action="/myapp/admin_assign_post/">
+            {% csrf_token %}
+
+            <!-- hidden order id -->
+            <input type="hidden" name="order_id" value="{{ order.id }}">
+
+            <table>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>User</th>
+                    <th>Assign Staff</th>
+                    <th>Action</th>
+                </tr>
+
+                <tr>
+                    <td>
+                        <img src="{{ order.product.image.url }}">
+                    </td>
+
+                    <td>₹{{ order.product.price }}</td>
+
+                    <td>{{ order.quantity }}</td>
+
+                    <td>₹{{ order.order.amount }}</td>
+
+                    <td>{{ order.order.uid.name|title }}</td>
+
+                    <td>
+                        <select name="staff" required>
+                            <option value="">-- Select Staff --</option>
+                            {% for s in staff %}
+                                <option value="{{ s.id }}">{{ s.name|title }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+
+                    <td>
+                        <button type="submit" class="assign-btn">
+                            Assign ➜
+                        </button>
+                    </td>
+                </tr>
+
+            </table>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

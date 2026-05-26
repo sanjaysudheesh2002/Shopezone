@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopeZone | My Orders</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* BODY */
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+.logo span{
+    color:#f97316;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:14px;
+    font-weight:600;
+    color:#64748b;
+}
+
+.nav-text{
+    background:#fff7ed;
+    color:#ea580c;
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:12px;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    text-decoration:none;
+    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* CONTAINER */
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    background:#fff;
+    border-radius:22px;
+    padding:30px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.10);
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+}
+
+.header h1{
+    color:#0f172a;
+    font-size:30px;
+}
+
+.shopezone-text{
+    color:#2563eb;
+    font-weight:800;
+}
+
+/* HUMOR LINE */
+.subtext{
+    font-size:13px;
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+th{
+    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:16px;
+}
+
+td{
+    padding:16px;
+    text-align:center;
+    color:#334155;
+    border-bottom:1px solid #e2e8f0;
+}
+
+tr:hover{
+    background:#f8fbff;
+}
+
+/* IMAGE */
+img{
+    width:85px;
+    height:85px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* BUTTONS */
+.delete-btn{
+    background:#ef4444;
+    color:white;
+    padding:8px 15px;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.rate-btn{
+    background:#f97316;
+    color:white;
+    padding:8px 14px;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* STATUS */
+.status{
+    padding:7px 14px;
+    border-radius:20px;
+    background:#fff7ed;
+    color:#ea580c;
+    font-weight:600;
+    font-size:13px;
+}
+
+/* EMPTY */
+.empty{
+    padding:40px;
+    text-align:center;
+    color:#64748b;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .navbar{
+        padding:15px 20px;
+        gap:10px;
+    }
+
+    .container{
+        margin:20px;
+        padding:18px;
+        overflow-x:auto;
+    }
+
+    .header{
+        flex-direction:column;
+        gap:10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 NAVBAR ADDED -->
+<div class="navbar">
+
+    <div class="logo">Shop<span>Zone</span></div>
+
+    <div class="nav-right">
+        <span class="nav-text">Your wallet is watching… 👀</span>
+        <a href="/myapp/user_home/" class="back-btn">⬅ Back</a>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <div class="header">
+        <h1><span class="shopezone-text">ShopeZone</span> My Orders</h1>
+    </div>
+
+    <div class="subtext">
+        Your orders: where excitement meets “why did I buy this?” 😭🛒
+    </div>
+
+    <form>
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Image</th>
+                <th>Product_ID</th>
+                <th>Quantity</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Delete</th>
+                <th>Rate</th>
+            </tr>
+
+            {% for i in ord %}
+            <tr>
+                <td>{{ i.order.date }}</td>
+
+                <td><img src="{{ i.product.image.url }}"></td>
+
+                <td>{{ i.product.product_id | capfirst}}</td>
+
+                <td>{{ i.quantity }}</td>
+
+                <td>₹{{ i.order.amount }}</td>
+
+                <td><span class="status">{{ i.order.status }}</span></td>
+
+                <td>
+                    {% if i.order.status == "pending" %}
+                        <a href="/myapp/delete_ord/{{ i.id }}/"
+                           onclick="return confirm('Delete this order? Your wallet will cry 😭');"
+                           class="delete-btn">Delete</a>
+                    {% else %}
+                        <span class="empty">Locked 🔒</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if i.order.status == "accepted" %}
+                        <a href="/myapp/user_review/{{ i.product.id }}/" class="rate-btn">⭐ Rate</a>
+                    {% else %}
+                        <span class="empty">Wait ✨</span>
+                    {% endif %}
+                </td>
+
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="7" class="empty">
+                    No orders yet… your wallet is resting peacefully 😌
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </form>
+
+</div>
+
+</body>
+</html>

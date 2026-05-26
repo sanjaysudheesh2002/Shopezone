@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Dashboard - ShopZone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg, #f8fafc, #eef2f7);
+    color:#0f172a;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 6px 20px rgba(0,0,0,0.06);
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:800;
+    color:#2563eb;
+}
+.logo span{
+    color:#f97316;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:14px;
+    color:#64748b;
+}
+
+.logout-btn{
+    padding:9px 14px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.logout-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* MAIN */
+.main{
+    max-width:1150px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+/* HERO */
+.badge{
+    display:inline-block;
+    background:#eff6ff;
+    color:#2563eb;
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:14px;
+}
+
+.hero h1{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.hero h1 span{
+    color:#2563eb;
+}
+
+.hero p{
+    color:#64748b;
+    max-width:750px;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+/* GRID */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px;
+}
+
+/* CARD */
+.menu-grid a{
+    text-decoration:none;
+    background:white;
+    border-radius:18px;
+    padding:22px;
+    color:#0f172a;
+    box-shadow:0 12px 28px rgba(0,0,0,0.06);
+    border:1px solid #e2e8f0;
+    transition:0.25s;
+}
+
+.menu-grid a:hover{
+    transform:translateY(-5px);
+    box-shadow:0 18px 35px rgba(0,0,0,0.10);
+}
+
+.icon{
+    font-size:26px;
+    margin-bottom:10px;
+}
+
+.title{
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+.text{
+    font-size:14px;
+    color:#64748b;
+    line-height:1.5;
+}
+
+.small-note{
+    margin-top:6px;
+    font-size:12px;
+    color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">Shop<span>Zone</span></div>
+
+    <div class="nav-right">
+        <span>Staff panel active — work mode on ⚙️</span>
+
+        <form method="post" action="/myapp/logout/">
+            {% csrf_token %}
+            <button class="logout-btn">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="main">
+
+    <div class="hero">
+        <div class="badge">Staff Dashboard</div>
+
+        <h1>Welcome back to <span>work</span> <span> {{username|upper}}</span> 👋</h1>
+
+        <p>
+            Manage your assigned tasks, update order status, and keep everything running smoothly.
+            (Yes, the system trusts you… don’t break it 😄)
+        </p>
+    </div>
+
+    <div class="menu-grid">
+
+        <a href="/myapp/profileupdate/">
+            <div class="icon">👤</div>
+            <div class="title">Profile</div>
+            <div class="text">View and update your personal details.</div>
+            <div class="small-note">Keep it accurate — admin is watching 👀</div>
+        </a>
+
+        <a href="/myapp/staff_assign/">
+            <div class="icon">📦</div>
+            <div class="title">Assigned Orders</div>
+            <div class="text">Check all orders assigned to you.</div>
+            <div class="small-note">No hiding orders… they will find you 😅</div>
+        </a>
+
+        <a href="#">
+            <div class="icon">🚚</div>
+            <div class="title">Delivery Status</div>
+            <div class="text">Update order progress in real time.</div>
+            <div class="small-note">Fast updates = happy users</div>
+        </a>
+
+        {% comment %} <a href="#">
+            <div class="icon">💬</div>
+            <div class="title">User Communication</div>
+            <div class="text">Handle user messages professionally.</div>
+            <div class="small-note">Be polite… even if they aren’t 😄</div>
+        </a> {% endcomment %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

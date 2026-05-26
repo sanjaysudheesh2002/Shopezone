@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopeZone | Product Review</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg, #eef2ff, #dbeafe);
+    color:#1e293b;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter: blur(14px);
+    padding:16px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:900;
+    color:#2563eb;
+}
+
+.logo span{
+    color:#f97316;
+}
+
+.back-btn{
+    text-decoration:none;
+    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:10px 20px;
+    border-radius:999px;
+    font-weight:800;
+    transition:0.3s;
+    box-shadow:0 6px 15px rgba(37,99,235,0.25);
+}
+
+.back-btn:hover{
+    transform:translateY(-2px) scale(1.02);
+}
+
+/* MAIN */
+.main{
+    max-width:620px;
+    margin:60px auto;
+    padding:0 20px;
+}
+
+/* CARD */
+.card{
+    background:#fff;
+    border-radius:24px;
+    padding:32px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.12);
+    position:relative;
+}
+
+/* TOP BAR */
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:linear-gradient(90deg,#2563eb,#f97316,#2563eb);
+    border-radius:24px 24px 0 0;
+}
+
+/* TITLE */
+.card h2{
+    text-align:center;
+    margin-bottom:6px;
+    font-size:30px;
+    font-weight:900;
+}
+
+.card h2 span{
+    color:#2563eb;
+}
+
+/* PRODUCT NAME */
+.product-name{
+    text-align:center;
+    margin-bottom:20px;
+    font-weight:600;
+    color:#64748b;
+    font-size:14px;
+}
+
+.product-name::after{
+    content:" (don’t overthink it, just rate 😄)";
+    font-size:12px;
+    color:#94a3b8;
+}
+
+/* FORM */
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:800;
+    color:#334155;
+}
+
+/* TEXTAREA */
+textarea{
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:1px solid #e2e8f0;
+    outline:none;
+    font-size:15px;
+    background:#f8fafc;
+    resize:none;
+    transition:0.3s;
+}
+
+textarea:focus{
+    border-color:#2563eb;
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+}
+
+/* RATING INPUT */
+.rating-input{
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:1px solid #e2e8f0;
+    outline:none;
+    font-size:15px;
+    background:#f8fafc;
+    transition:0.3s;
+}
+
+.rating-input:focus{
+    border-color:#f97316;
+    box-shadow:0 0 0 4px rgba(249,115,22,0.15);
+    background:#fff;
+}
+
+/* FUNNY MESSAGE */
+#ratingMessage{
+    margin-top:10px;
+    font-weight:700;
+    color:#2563eb;
+    min-height:20px;
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:999px;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    font-weight:900;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(37,99,235,0.35);
+}
+
+/* FOOT NOTE */
+.card::after{
+    content:"ShopZone: where ratings are honest… mostly 😏";
+    display:block;
+    text-align:center;
+    margin-top:18px;
+    font-size:12px;
+    color:#94a3b8;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .navbar{
+        padding:12px 18px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    .card{
+        padding:22px;
+    }
+
+    .card h2{
+        font-size:24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Shop<span>Zone</span></div>
+    <a href="/myapp/user_vieworder/" class="back-btn">← Back</a>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="card">
+
+        <h2>Rate <span>Product</span></h2>
+
+        <!-- PRODUCT NAME -->
+        <div class="product-name">
+            {{ product.p_name }}
+        </div>
+
+        <!-- FORM -->
+        <form action="/myapp/user_review_post/" method="post">
+            {% csrf_token %}
+
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+
+            <!-- REVIEW -->
+            <div class="input-group">
+                <label>Your Review</label>
+                <textarea name="review" rows="5" placeholder="Write your experience... (we won’t tell the seller 😄)" required></textarea>
+            </div>
+
+            <!-- RATING -->
+            <div class="input-group">
+                <label>Rating (1 - 5)</label>
+                <input type="number"
+                       name="rating"
+                       min="1"
+                       max="5"
+                       step="1"
+                       class="rating-input"
+                       placeholder="1 = bad 😭 | 5 = perfect 🔥"
+                       required>
+
+                <!-- FUNNY MESSAGE -->
+                <div id="ratingMessage"></div>
+            </div>
+
+            <button type="submit" class="btn">Submit Review 🚀</button>
+        </form>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+const ratingInput = document.querySelector(".rating-input");
+const msg = document.getElementById("ratingMessage");
+
+ratingInput.addEventListener("input", function () {
+    const value = parseInt(this.value);
+
+    let text = "";
+
+    if (value === 1) {
+        text = "💀 This product just lost its dignity";
+    } 
+    else if (value === 2) {
+        text = "😬 It tried… but failed badly";
+    } 
+    else if (value === 3) {
+        text = "😐 Average product, average emotions";
+    } 
+    else if (value === 4) {
+        text = "🔥 Pretty solid! ShopZone approves";
+    } 
+    else if (value === 5) {
+        text = "👑 Legendary product! Add to hall of fame";
+    } 
+    else {
+        text = "";
+    }
+
+    msg.textContent = text;
+});
+</script>
+
+</body>
+</html>

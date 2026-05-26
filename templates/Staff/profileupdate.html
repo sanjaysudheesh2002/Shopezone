@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update Profile - ShopZone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#f8fafc,#eef2f7);
+    color:#0f172a;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 6px 20px rgba(0,0,0,0.06);
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:800;
+    color:#2563eb;
+}
+
+.logo span{
+    color:#f97316;
+}
+
+/* BACK */
+.back-btn{
+    padding:9px 14px;
+    border-radius:10px;
+    background:#64748b;
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    font-size:13px;
+    transition:0.25s;
+}
+
+.back-btn:hover{
+    background:#475569;
+    transform:translateY(-2px);
+}
+
+/* MAIN */
+.main{
+    display:flex;
+    justify-content:center;
+    padding:40px 15px;
+}
+
+/* FORM CARD */
+.form-box{
+    width:100%;
+    max-width:600px;
+    background:white;
+    border-radius:20px;
+    padding:32px;
+    box-shadow:0 18px 40px rgba(0,0,0,0.08);
+}
+
+/* HEADER */
+.form-box h1{
+    font-size:28px;
+    margin-bottom:6px;
+}
+
+.subtext{
+    font-size:14px;
+    color:#64748b;
+    margin-bottom:22px;
+}
+
+/* GROUP */
+.form-group{
+    margin-bottom:16px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:700;
+    font-size:13px;
+    color:#334155;
+}
+
+input{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid #cbd5e1;
+    border-radius:12px;
+    background:#f8fafc;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#2563eb;
+    background:white;
+    box-shadow:0 0 0 3px rgba(37,99,235,0.12);
+}
+
+/* PHOTO */
+.photo-preview{
+    display:flex;
+    justify-content:center;
+    margin-bottom:10px;
+}
+
+.photo-preview img{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #2563eb;
+}
+
+/* GENDER */
+.gender-box{
+    display:flex;
+    gap:20px;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:12px;
+    background:#f8fafc;
+}
+
+.gender-box label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 22px rgba(37,99,235,0.20);
+}
+
+/* NOTE */
+.note{
+    font-size:12px;
+    color:#94a3b8;
+    margin-top:6px;
+}
+
+/* HUMOR TAG */
+.fun-tag{
+    display:inline-block;
+    background:#eff6ff;
+    color:#2563eb;
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+@media(max-width:600px){
+    .navbar{
+        padding:15px 18px;
+    }
+
+    .form-box{
+        padding:24px;
+    }
+
+    .gender-box{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Shop<span>Zone</span></div>
+    <a href="/myapp/staff_home/" class="back-btn">← Back</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="form-box">
+
+        <div class="fun-tag">Profile duty time 👨‍💼 (no excuses allowed 😄)</div>
+
+        <h1>Update Profile ✏️</h1>
+        <div class="subtext">
+            Keep your details updated — the system is strict, but we are not 😌
+        </div>
+
+        <form action="/myapp/profileupdate_post/" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Name 👤</label>
+                <input type="text" name="name" value="{{ upstaff.name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Place 📍</label>
+                <input type="text" name="place" value="{{ upstaff.place }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Post 💼</label>
+                <input type="text" name="post" value="{{ upstaff.post }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Profile Photo 📸</label>
+
+                <div class="photo-preview">
+                    <img src="{{ upstaff.photo.url }}">
+                </div>
+
+                <input type="file" name="photo">
+                <div class="note">Optional: Only change if your current photo is “not giving vibes” 😄</div>
+            </div>
+
+            <div class="form-group">
+                <label>Gender ⚧</label>
+                <div class="gender-box">
+                    <label>
+                        <input type="radio" name="gender" value="Male"
+                        {% if upstaff.gender == "Male" %}checked{% endif %}>
+                        Male
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender" value="Female"
+                        {% if upstaff.gender == "Female" %}checked{% endif %}>
+                        Female
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email 📧</label>
+                <input type="email" name="email" value="{{ upstaff.email }}" required>
+            </div>
+
+            <button class="btn" type="submit">Update Profile 🚀</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

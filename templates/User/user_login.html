@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fdfbfb, #ebedee);
+            color: #1e293b;
+        }
+
+        .page{
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar{
+            width: 100%;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 50px;
+        }
+
+        .logo{
+            font-size: 28px;
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        .logo span{
+            color: #f97316;
+        }
+
+        .nav-right{
+            font-size: 15px;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .main{
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .login-wrapper{
+            width: 100%;
+            max-width: 1050px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .left-content{
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .fun-line{
+            display: inline-block;
+            background: #fff7ed;
+            color: #ea580c;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 16px rgba(249, 115, 22, 0.12);
+        }
+
+        .left-content h1{
+            font-size: 48px;
+            line-height: 1.15;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+
+        .left-content h1 span{
+            color: #2563eb;
+        }
+
+        .left-content p{
+            font-size: 17px;
+            line-height: 1.7;
+            color: #64748b;
+            max-width: 550px;
+        }
+
+        .login-box{
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 34px 30px;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+        }
+
+        .login-box h2{
+            text-align: center;
+            color: #0f172a;
+            margin-bottom: 8px;
+            font-size: 32px;
+        }
+
+        .subtitle{
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .input-group{
+            margin-bottom: 18px;
+        }
+
+        .input-group label{
+            display: block;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .input-group input{
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #0f172a;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        .input-group input:focus{
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+        }
+
+        .btn{
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.20);
+        }
+
+        .btn:hover{
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+        }
+
+        .links{
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .links a{
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .links a:hover{
+            text-decoration: underline;
+        }
+
+        @media(max-width: 900px){
+            .navbar{
+                padding: 16px 22px;
+            }
+
+            .main{
+                padding: 30px 20px;
+            }
+
+            .left-content h1{
+                font-size: 36px;
+            }
+
+            .login-wrapper{
+                justify-content: center;
+            }
+        }
+
+        @media(max-width: 500px){
+            .logo{
+                font-size: 22px;
+            }
+
+            .nav-right{
+                font-size: 13px;
+            }
+
+            .left-content h1{
+                font-size: 30px;
+            }
+
+            .left-content p{
+                font-size: 15px;
+            }
+
+            .login-box{
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <div class="navbar">
+            <div class="logo">Shop<span>Zone</span></div>
+            <div class="nav-right">Login and let the shopping begin 😎</div>
+        </div>
+
+        <div class="main">
+            <div class="login-wrapper">
+
+                <div class="left-content">
+                    <div class="fun-line">Your cart misses you already 🛒</div>
+                    <h1>Welcome back to your <span>shopping world</span></h1>
+                    <p>
+                        Log in to browse products, track orders, chat with staff,
+                        and manage your ecommerce account with ease.
+                    </p>
+                </div>
+
+                <form action="/myapp/login_post/" method="post" class="login-box">
+                    {% csrf_token %}
+
+                    <h2>Login</h2>
+                    <p class="subtitle">Access your account and keep shopping smart</p>
+
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" name="username" placeholder="Enter username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="btn">Login</button>
+
+                    <div class="links">
+                        <a href="/myapp/register/">Create Account</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

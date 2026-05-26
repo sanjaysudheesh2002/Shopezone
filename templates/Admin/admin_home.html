@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopZone Admin Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#f8fafc,#eef2f7);
+    color:#0f172a;
+}
+
+/* NAVBAR */
+.navbar{
+    width:100%;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(12px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    box-shadow:0 6px 20px rgba(15,23,42,0.06);
+    border-bottom:1px solid #e2e8f0;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:800;
+    color:#2563eb;
+}
+.logo span{
+    color:#f97316;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.admin-badge{
+    background:#fff7ed;
+    color:#ea580c;
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:700;
+    border:1px solid #fed7aa;
+}
+
+/* LOGOUT */
+.logout-btn{
+    padding:10px 18px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+.logout-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(239,68,68,0.25);
+}
+
+/* MAIN */
+.main{
+    max-width:1150px;
+    margin:auto;
+    padding:42px 20px 50px;
+}
+
+/* HERO */
+.hero{
+    margin-bottom:30px;
+}
+
+.hero-tag{
+    display:inline-block;
+    background:#eff6ff;
+    color:#2563eb;
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:14px;
+}
+
+.hero h1{
+    font-size:40px;
+    margin-bottom:12px;
+}
+.hero h1 span{
+    color:#2563eb;
+}
+
+.hero p{
+    color:#64748b;
+    font-size:16px;
+    max-width:600px;
+}
+
+/* GRID */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:24px;
+}
+
+/* CARD */
+.menu-grid a{
+    text-decoration:none;
+    background:white;
+    border-radius:22px;
+    padding:26px;
+    color:#1e293b;
+    transition:0.3s ease;
+    box-shadow:0 12px 28px rgba(15,23,42,0.06);
+    position:relative;
+    overflow:hidden;
+}
+
+/* top gradient line */
+.menu-grid a::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:linear-gradient(90deg,#2563eb,#f97316);
+    opacity:0;
+    transition:0.3s;
+}
+
+.menu-grid a:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 38px rgba(15,23,42,0.12);
+}
+
+.menu-grid a:hover::before{
+    opacity:1;
+}
+
+/* ICON */
+.card-icon{
+    width:60px;
+    height:60px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    margin-bottom:16px;
+    background:linear-gradient(135deg,#eff6ff,#fff7ed);
+}
+
+/* TEXT */
+.card-title{
+    font-size:20px;
+    font-weight:800;
+    margin-bottom:8px;
+}
+
+.card-text{
+    font-size:14px;
+    color:#64748b;
+    margin-bottom:16px;
+    line-height:1.6;
+}
+
+.card-link{
+    font-size:13px;
+    font-weight:700;
+    color:#2563eb;
+}
+
+/* FOOTER NOTE */
+.bottom-note{
+    margin-top:30px;
+    text-align:center;
+    font-size:13px;
+    color:#64748b;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">Shop<span>Zone</span></div>
+
+    <div class="nav-right">
+        <div class="admin-badge">Admin Mode ⚙️</div>
+        <form action="/myapp/logout/" method="post">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="main">
+
+    <div class="hero">
+        <div class="hero-tag">Control Center</div>
+        <h1>Admin <span>Dashboard</span></h1>
+        <p>Everything you need to manage your e-commerce system efficiently, all in one place.</p>
+    </div>
+
+    <div class="menu-grid">
+
+        <a href="/myapp/manage_staff/">
+            <div class="card-icon">👨‍💼</div>
+            <div class="card-title">Manage Staff</div>
+            <div class="card-text">Add, edit, and organize your staff members.</div>
+            <div class="card-link">Open Module →</div>
+        </a>
+
+        <a href="/myapp/viewstaff/">
+            <div class="card-icon">👥</div>
+            <div class="card-title">View Staff</div>
+            <div class="card-text">Quickly view all staff details and profiles.</div>
+            <div class="card-link">Open Module →</div>
+        </a>
+
+        <a href="/myapp/manageproduct/">
+            <div class="card-icon">🛍️</div>
+            <div class="card-title">Manage Products</div>
+            <div class="card-text">Update stock, prices, and product details.</div>
+            <div class="card-link">Open Module →</div>
+        </a>
+
+        <a href="/myapp/admin_order/">
+            <div class="card-icon">🚚</div>
+            <div class="card-title">Orders & Assign</div>
+            <div class="card-text">Track orders and assign them to staff efficiently.</div>
+            <div class="card-link">Open Module →</div>
+        </a>
+
+        <a href="/myapp/admin_viewcomplaint/">
+            <div class="card-icon">📝</div>
+            <div class="card-title">Complaints</div>
+            <div class="card-text">Handle and respond to customer complaints.</div>
+            <div class="card-link">Open Module →</div>
+        </a>
+
+        <a href="/myapp/admin_review_view/">
+            <div class="card-icon">⭐</div>
+            <div class="card-title">Reviews</div>
+            <div class="card-text">Analyze customer feedback and ratings.</div>
+            <div class="card-link">Open Module →</div>
+        </a>
+
+    </div>
+
+    <div class="bottom-note">
+        ShopZone Admin Panel — clean, fast, and built for control.
+    </div>
+
+</div>
+
+</body>
+</html>
